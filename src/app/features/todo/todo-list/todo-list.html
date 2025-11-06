@@ -1,0 +1,21 @@
+<div class="p-4 max-w-md mx-auto">
+    <h2 class="text-xl font-bold mb-3">📝 Todo List</h2>
+
+    <div class="flex mb-3 gap-2">
+        <input [(ngModel)]="newTodo" class="flex-1 border p-2 rounded" placeholder="Add a todo..." />
+        <button (click)="add()" class="bg-blue-600 text-white px-3 py-2 rounded">
+            Add
+        </button>
+    </div>
+
+    <ul class="space-y-2">
+        @for (todo of todos(); track $index) {
+        <li class="flex justify-between items-center bg-gray-100 p-2 rounded">
+            {{ todo.title }}
+            <button (click)="remove(todo.id)" class="text-red-600 hover:underline">
+                ✕
+            </button>
+        </li>}
+    </ul>
+</div>
+<router-outlet></router-outlet>
